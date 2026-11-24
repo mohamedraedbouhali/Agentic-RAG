@@ -1,0 +1,159 @@
+/* ==========================================================================
+   AgenDA — global theme
+   Palette: deep navy ink · teal primary · coral accent
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --navy-950: #061219;
+  --navy-900: #0B1F2A;
+  --navy-800: #11303D;
+  --navy-700: #1A4251;
+
+  --teal-700: #0F766E;
+  --teal-600: #0D9488;
+  --teal-500: #14B8A6;
+  --teal-400: #2DD4BF;
+  --teal-100: #CCFBF1;
+  --teal-50:  #F0FDFA;
+
+  --cyan-700: #0E7490;
+
+  --coral-600: #F0603E;
+  --coral-500: #FF7A59;
+  --coral-100: #FFE4DC;
+  --coral-50:  #FFF4F0;
+
+  /* Neutrals */
+  --bg:        #F4F7F9;
+  --surface:   #FFFFFF;
+  --surface-2: #F8FAFB;
+  --border:    #E3E9EE;
+  --border-strong: #CBD5DD;
+  --text:      #0F1E28;
+  --text-2:    #3D5260;
+  --muted:     #6B7F8C;
+  --faint:     #98A8B3;
+
+  /* Status */
+  --success:    #16A34A;
+  --success-bg: #DCFCE7;
+  --warning:    #D97706;
+  --warning-bg: #FEF3C7;
+  --danger:     #DC2626;
+  --danger-bg:  #FEE2E2;
+  --info:       #2563EB;
+  --info-bg:    #DBEAFE;
+  --violet:     #7C3AED;
+  --violet-bg:  #EDE9FE;
+
+  /* Primary aliases */
+  --primary:       var(--teal-600);
+  --primary-hover: var(--teal-700);
+  --primary-soft:  var(--teal-50);
+  --accent:        var(--coral-500);
+
+  --gradient-brand: linear-gradient(135deg, var(--teal-500) 0%, var(--cyan-700) 100%);
+  --gradient-ink:   linear-gradient(160deg, var(--navy-900) 0%, var(--navy-800) 60%, #0F3B44 100%);
+
+  /* Type */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(15, 30, 40, 0.06);
+  --shadow:    0 4px 16px rgba(15, 30, 40, 0.07);
+  --shadow-lg: 0 18px 48px rgba(11, 31, 42, 0.18);
+  --ring:      0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+::selection {
+  background: var(--teal-100);
+  color: var(--navy-900);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
